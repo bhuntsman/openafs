@@ -115,8 +115,10 @@ static_inline int close(int d) {return -1;}
  * gettimeofday is only used in rand-fortuna.c, not built for Linux.
  * Linux 5.6 removes the native struct timeval, so this stub would not build.
  */
-static_inline int
-gettimeofday(struct timeval *tp, void *tzp)
+#if !(defined(AFS_AIX72_ENV) && defined(__clang__))
+static_inline
+#endif
+int gettimeofday(struct timeval *tp, void *tzp)
 {
     if (tp == NULL) {
 	return -1;
