@@ -380,7 +380,7 @@ case $AFS_SYSNAME in
 		  MT_CC="$CC"
 		  MT_CFLAGS="-pthread"
 		  XLDFLAGS="-Wl,-K"
-		  XCFLAGS64="-m64 -fno-builtin"
+		  XCFLAGS64="-m64 -fno-builtin -mcpu=powerpc64 -mno-altivec"
 		 ],
 		 [
 		  # Assume this is XL C 16.1 or earlier
